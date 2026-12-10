@@ -1,0 +1,149 @@
+{
+  "entities": {
+    "UserProgressProfile": {
+      "title": "UserProgressProfile",
+      "description": "User preferences, theme, quiz setup settings, bookmarked question IDs, active quiz session, and last completed result.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Optional user display name."
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["system", "light", "dark", "glass"],
+          "description": "Selected visual theme mode."
+        },
+        "settings": {
+          "type": "object",
+          "description": "Quiz configuration map: topics, count, custom, mode, shuffle, shuffleChoices."
+        },
+        "marks": {
+          "type": "array",
+          "description": "Bounded list of bookmarked question IDs."
+        },
+        "session": {
+          "type": "object",
+          "description": "Optional active unfinished quiz run map."
+        },
+        "result": {
+          "type": "object",
+          "description": "Optional last completed quiz run map."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "theme", "settings", "marks", "createdAt", "updatedAt"]
+    },
+    "QuestionStat": {
+      "title": "QuestionStat",
+      "description": "Per-question spaced repetition accuracy and review schedule record for a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "questionId": {
+          "type": "string",
+          "description": "Question identifier matching document ID (e.g. 0-1)."
+        },
+        "attempts": {
+          "type": "integer",
+          "description": "Total number of attempts for this question."
+        },
+        "hits": {
+          "type": "integer",
+          "description": "Total correct answers for this question."
+        },
+        "lastCorrect": {
+          "type": "boolean",
+          "description": "Whether the most recent answer was correct."
+        },
+        "step": {
+          "type": "integer",
+          "description": "Spaced repetition interval index (0..5)."
+        },
+        "dueMillis": {
+          "type": "integer",
+          "description": "Optional next review epoch timestamp in milliseconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable creation timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "questionId", "attempts", "hits", "lastCorrect", "step", "createdAt", "updatedAt"]
+    },
+    "AttemptHistory": {
+      "title": "AttemptHistory",
+      "description": "Immutable summary of a completed study or exam attempt.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["study", "exam"],
+          "description": "Quiz mode of the completed run."
+        },
+        "dateMillis": {
+          "type": "integer",
+          "description": "Completion epoch timestamp in milliseconds."
+        },
+        "total": {
+          "type": "integer",
+          "description": "Total questions in the run."
+        },
+        "answered": {
+          "type": "integer",
+          "description": "Number of answered questions."
+        },
+        "right": {
+          "type": "integer",
+          "description": "Number of correctly answered questions."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable creation timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "mode", "dateMillis", "total", "answered", "right", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProgressProfile" },
+      "description": "User profile, theme, quiz settings, bookmarks, active session, and last completed result."
+    },
+    "/users/{userId}/questionStats/{questionId}": {
+      "schema": { "$ref": "#/entities/QuestionStat" },
+      "description": "Per-question spaced repetition stats owned by the user."
+    },
+    "/users/{userId}/history/{attemptId}": {
+      "schema": { "$ref": "#/entities/AttemptHistory" },
+      "description": "Completed quiz attempt history owned by the user."
+    }
+  }
+}

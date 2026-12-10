@@ -1,3 +1,0 @@
-Flask>=3.1,<4
-cryptography>=46,<49
-gunicorn>=23,<25

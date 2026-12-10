@@ -1,6 +1,9 @@
-.DS_Store
+.gradle/
+build/
+app/build/
+.idea/
+*.iml
 .env
-.env.*
-__pycache__/
-.venv/
-materials/
+local.properties
+.DS_Store
+*-debug.log

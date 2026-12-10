@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ТГП — Тесты</string>
+    <string name="brand_badge">ТГП</string>
+    <string name="brand_title">Тесты по ТГП</string>
+
+    <string name="nav_home">Тренировка</string>
+    <string name="nav_review">Повторение</string>
+    <string name="nav_progress">Прогресс</string>
+
+    <string name="theme_label">Цветовая тема</string>
+    <string name="theme_system">Как в системе</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="theme_glass">Стекло</string>
+
+    <string name="hero_eyebrow">Теория государства и права</string>
+    <string name="hero_title">Подготовка по ТГП</string>
+    <string name="hero_subtitle">Выбери темы и собери тест под свою подготовку.</string>
+    <string name="hero_questions_label">вопросов</string>
+
+    <string name="resume_title">Незаконченный тест</string>
+    <string name="resume_progress_format">Вопрос %1$d из %2$d</string>
+    <string name="action_continue">Продолжить</string>
+
+    <string name="due_banner_title">Пора повторить</string>
+    <string name="due_banner_subtitle_format">Вопросов к повторению: %1$d</string>
+    <string name="action_repeat">Повторить</string>
+
+    <string name="topics_title">Темы</string>
+    <string name="topics_available_format">Доступно вопросов: %1$d</string>
+    <string name="topics_search_placeholder">Поиск по темам</string>
+    <string name="topics_select_all">Все темы</string>
+    <string name="topics_select_none">Снять выбор</string>
+    <string name="topics_empty_search">По этому запросу тем нет.</string>
+    <string name="topic_question_count_format">%1$d вопр.</string>
+
+    <string name="setup_title">Настройки теста</string>
+    <string name="setup_mode_label">Режим</string>
+    <string name="mode_study">Тренировка</string>
+    <string name="mode_exam">Экзамен</string>
+    <string name="mode_study_help">Проверяй каждый ответ сразу. Ошибки сохранятся для повторения.</string>
+    <string name="mode_exam_help">Можно возвращаться к вопросам и менять ответы до завершения.</string>
+    <string name="setup_count_label">Количество вопросов</string>
+    <string name="count_all">Все выбранные</string>
+    <string name="count_custom">Своё количество</string>
+    <string name="setup_custom_count_label">Своё количество</string>
+    <string name="setup_shuffle_questions">Перемешать вопросы</string>
+    <string name="setup_shuffle_choices">Перемешать варианты</string>
+    <string name="action_start_test">Начать тест</string>
+
+    <string name="quiz_back_to_topics">К темам</string>
+    <string name="quiz_bookmark_add">В закладки</string>
+    <string name="quiz_bookmark_saved">В закладках</string>
+    <string name="quiz_correct_badge">Верно</string>
+    <string name="quiz_wrong_prefix">Правильный ответ — </string>
+    <string name="quiz_action_back">Назад</string>
+    <string name="quiz_action_clear">Снять ответ</string>
+    <string name="quiz_action_check">Проверить</string>
+    <string name="quiz_action_skip">Пропустить</string>
+    <string name="quiz_action_next">Далее</string>
+    <string name="quiz_action_finish">Завершить</string>
+    <string name="quiz_action_finish_early">Завершить тест</string>
+    <string name="quiz_map_summary_format">Все вопросы · отвечено %1$d из %2$d</string>
+
+    <string name="ai_explain_button">Разобрать с Gemini</string>
+    <string name="ai_loading">Готовлю разбор…</string>
+    <string name="ai_heading_explanation">Объяснение Gemini</string>
+    <string name="ai_heading_example_source">Пример из материала</string>
+    <string name="ai_heading_example_custom">Учебный пример</string>
+    <string name="ai_excerpts_summary">Посмотреть выдержки</string>
+    <string name="ai_no_sources">К этому разбору Gemini не привёл ссылки на учебные материалы.</string>
+    <string name="ai_error_timeout">Ответ задерживается. Попробуй позже.</string>
+    <string name="ai_error_generic">Разбор пока недоступен. Попробуй ещё раз.</string>
+
+    <string name="result_title">Результат теста</string>
+    <string name="result_summary_format">%1$d%% верно · Ошибок: %2$d · Без ответа: %3$d</string>
+    <string name="result_retry_missed">Повторить ошибки и пропуски</string>
+    <string name="result_retry_all">Пройти ещё раз</string>
+    <string name="result_review_title">Разбор ответов</string>
+    <string name="result_filter_missed">Ошибки и пропуски</string>
+    <string name="result_filter_all">Все</string>
+    <string name="result_your_answer_format">Твой ответ — %1$s</string>
+    <string name="result_skipped">Вопрос пропущен</string>
+    <string name="result_no_missed">Ошибок и пропусков в этой попытке нет.</string>
+
+    <string name="review_title">Повторение</string>
+    <string name="review_next_due_format">Следующая дата повторения — %1$s.</string>
+    <string name="review_default_hint">Вопросы с ошибками сразу попадают в очередь.</string>
+    <string name="review_card_due_title">Пора повторить</string>
+    <string name="review_card_due_desc">После верного ответа вопрос вернётся через 1, 3, 7, 14 и 30 дней.</string>
+    <string name="review_card_mistakes_title">Последние ошибки</string>
+    <string name="review_card_mistakes_desc">Вопросы, на которые ты в последний раз ответил неверно.</string>
+    <string name="review_card_saved_title">Закладки</string>
+    <string name="review_card_saved_desc">Вопросы, которые ты отметил звёздочкой во время теста.</string>
+    <string name="review_show_bookmarks">Посмотреть закладки</string>
+    <string name="review_remove_bookmark">Убрать из закладок</string>
+
+    <string name="progress_title">Прогресс</string>
+    <string name="progress_subtitle">Темы с самой низкой точностью находятся вверху списка.</string>
+    <string name="progress_tile_seen">Вопросов изучено</string>
+    <string name="progress_tile_accuracy">Точность</string>
+    <string name="progress_tile_due">К повторению</string>
+    <string name="progress_by_topics">По темам</string>
+    <string name="progress_accuracy_format">%1$d%% верно</string>
+    <string name="progress_no_answers">Нет ответов</string>
+    <string name="progress_covered_format">Пройдено %1$d из %2$d</string>
+    <string name="progress_history_title">История попыток</string>
+    <string name="progress_last_result">Последний разбор</string>
+    <string name="progress_history_empty">Здесь появятся завершённые тесты.</string>
+    <string name="progress_history_meta_format">%1$s · Ответов: %2$d</string>
+    <string name="progress_transfer_title">Перенос прогресса</string>
+    <string name="progress_transfer_desc">Прогресс сохраняется на устройстве. Чтобы перенести его на другое устройство, сохрани копию JSON и загрузи её там.</string>
+    <string name="progress_export">Скачать копию</string>
+    <string name="progress_import">Загрузить копию</string>
+
+    <string name="dialog_cancel">Отмена</string>
+    <string name="dialog_new_test_title">Начать новый тест?</string>
+    <string name="dialog_new_test_message">Текущая попытка будет закрыта. Уже проверенные ответы останутся в статистике.</string>
+    <string name="dialog_new_test_confirm">Начать</string>
+    <string name="dialog_finish_title">Завершить тест?</string>
+    <string name="dialog_finish_message_format">Вопросов без зачтённого ответа: %1$d. Они войдут в разбор.</string>
+    <string name="dialog_finish_confirm">Завершить</string>
+    <string name="dialog_import_title">Загрузить прогресс?</string>
+    <string name="dialog_import_message">Текущий прогресс на этом устройстве будет заменён данными из файла.</string>
+    <string name="dialog_import_confirm">Загрузить</string>
+
+    <string name="notice_progress_exported">Копия прогресса сохранена.</string>
+    <string name="notice_progress_imported">Прогресс загружен и синхронизирован.</string>
+    <string name="notice_progress_import_error">Не удалось прочитать файл. Выбери копию прогресса из приложения.</string>
+    <string name="notice_progress_export_error">Не удалось сохранить копию прогресса.</string>
+
+    <string name="auth_title">Вход в ТГП — Тесты</string>
+    <string name="auth_subtitle">Войдите через Google, чтобы сохранять статистику, закладки, интервальное повторение и историю тестов в облаке на всех устройствах.</string>
+    <string name="auth_sign_in_google">Войти через Google</string>
+    <string name="auth_checking">Проверка входа…</string>
+    <string name="auth_account_label">Аккаунт</string>
+    <string name="auth_sign_out">Выйти из аккаунта</string>
+    <string name="auth_synced_note">Прогресс автоматически синхронизируется с облаком Firebase для вашего аккаунта.</string>
+    <string name="sync_error_prefix">Ошибка синхронизации: </string>
+
+    <string name="action_start_test_count_format">Начать тест · %1$d</string>
+    <string name="topics_selected_count_format">Выбрано тем: %1$d из %2$d</string>
+    <string name="count_all_short">Все</string>
+    <string name="count_custom_short">Своё</string>
+    <string name="hero_mastered_label">изучено</string>
+    <string name="hero_accuracy_label">точность</string>
+
+    <string name="result_metric_correct">Верно</string>
+    <string name="result_metric_wrong">Ошибки</string>
+    <string name="result_metric_skipped">Пропущено</string>
+    <string name="result_verdict_great">Отличный результат</string>
+    <string name="result_verdict_good">Уверенный прогресс</string>
+    <string name="result_verdict_practice">Есть что закрепить</string>
+
+    <string name="auth_feature_bank">235 вопросов по 10 темам ТГП</string>
+    <string name="auth_feature_srs">Интервальное повторение ошибок</string>
+    <string name="auth_feature_ai">Разбор ответов с ИИ по учебнику</string>
+    <string name="progress_overall_mastery">Освоено</string>
+</resources>

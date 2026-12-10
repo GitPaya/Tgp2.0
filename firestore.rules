@@ -1,0 +1,149 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidQuizSettings(s) {
+      return s is map &&
+        s.keys().hasAll(['topics', 'count', 'custom', 'mode', 'shuffle', 'shuffleChoices']) &&
+        s.keys().hasOnly(['topics', 'count', 'custom', 'mode', 'shuffle', 'shuffleChoices']) &&
+        s.topics is list && s.topics.size() <= 50 &&
+        (s.topics.size() == 0 || s.topics[0] is int) &&
+        s.count is string && s.count in ['5', '10', '15', '20', '25', '30', '40', '50', 'all', 'custom'] &&
+        s.custom is int && s.custom >= 1 && s.custom <= 1000 &&
+        s.mode is string && s.mode in ['study', 'exam'] &&
+        s.shuffle is bool &&
+        s.shuffleChoices is bool;
+    }
+
+    function isValidQuizRun(run) {
+      return run is map &&
+        run.keys().hasAll(['mode', 'index', 'entries']) &&
+        run.keys().hasOnly(['mode', 'index', 'entries', 'finished']) &&
+        run.mode is string && run.mode in ['study', 'exam'] &&
+        run.index is int && run.index >= 0 && run.index < run.entries.size() &&
+        run.entries is list && run.entries.size() >= 1 && run.entries.size() <= 500 &&
+        run.entries[0] is map &&
+        (!('finished' in run) || run.finished == null || (run.finished is int && run.finished >= 1));
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['userId', 'theme', 'settings', 'marks', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['userId', 'displayName', 'theme', 'settings', 'marks', 'session', 'result', 'createdAt', 'updatedAt']) &&
+        data.userId is string && data.userId == userId && data.userId == request.auth.uid &&
+        (!('displayName' in data) || data.displayName == null || (data.displayName is string && data.displayName.size() <= 100)) &&
+        data.theme is string && data.theme in ['system', 'light', 'dark', 'glass'] &&
+        isValidQuizSettings(data.settings) &&
+        data.marks is list && data.marks.size() <= 500 &&
+        (data.marks.size() == 0 || (data.marks[0] is string && data.marks[0].size() <= 64)) &&
+        (!('session' in data) || data.session == null || isValidQuizRun(data.session)) &&
+        (!('result' in data) || data.result == null || isValidQuizRun(data.result)) &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidQuestionStat(data, userId, questionId) {
+      return data.keys().hasAll(['userId', 'questionId', 'attempts', 'hits', 'lastCorrect', 'step', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['userId', 'questionId', 'attempts', 'hits', 'lastCorrect', 'step', 'dueMillis', 'createdAt', 'updatedAt']) &&
+        data.userId is string && data.userId == userId && data.userId == request.auth.uid &&
+        data.questionId is string && data.questionId == questionId && data.questionId.size() <= 64 &&
+        data.attempts is int && data.attempts >= 1 && data.attempts <= 100000 &&
+        data.hits is int && data.hits >= 0 && data.hits <= data.attempts &&
+        data.lastCorrect is bool &&
+        data.step is int && data.step >= 0 && data.step <= 5 &&
+        (!('dueMillis' in data) || data.dueMillis == null || (data.dueMillis is int && data.dueMillis >= 1)) &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidAttemptHistory(data, userId) {
+      return data.keys().hasAll(['userId', 'mode', 'dateMillis', 'total', 'answered', 'right', 'createdAt']) &&
+        data.keys().hasOnly(['userId', 'mode', 'dateMillis', 'total', 'answered', 'right', 'createdAt']) &&
+        data.userId is string && data.userId == userId && data.userId == request.auth.uid &&
+        data.mode is string && data.mode in ['study', 'exam'] &&
+        data.dateMillis is int && data.dateMillis >= 1 &&
+        data.total is int && data.total >= 1 && data.total <= 1000 &&
+        data.answered is int && data.answered >= 0 && data.answered <= data.total &&
+        data.right is int && data.right >= 0 && data.right <= data.answered &&
+        data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'theme', 'settings', 'marks', 'session', 'result', 'updatedAt'
+        ]);
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      match /questionStats/{questionId} {
+        allow get: if isOwner(userId) && isValidId(questionId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(questionId) &&
+          isValidQuestionStat(incoming(), userId, questionId);
+
+        allow update: if isOwner(userId) &&
+          isValidId(questionId) &&
+          isValidQuestionStat(incoming(), userId, questionId) &&
+          incoming().userId == existing().userId &&
+          incoming().questionId == existing().questionId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'attempts', 'hits', 'lastCorrect', 'step', 'dueMillis', 'updatedAt'
+          ]);
+
+        allow delete: if isOwner(userId) && isValidId(questionId);
+      }
+
+      match /history/{attemptId} {
+        allow get: if isOwner(userId) && isValidId(attemptId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+          isValidId(attemptId) &&
+          isValidAttemptHistory(incoming(), userId);
+
+        allow update: if false;
+
+        allow delete: if isOwner(userId) && isValidId(attemptId);
+      }
+    }
+  }
+}
