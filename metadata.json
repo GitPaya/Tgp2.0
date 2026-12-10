@@ -1,0 +1,8 @@
+{
+  "name": "ТГП — Тесты",
+  "description": "Приложение для тренировки, экзамена и интервального повторения по теории государства и права с разбором ответов через Gemini и опорой на учебник и билеты.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: tgp-gemini
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --threads 4 --timeout 95 'cloud:create_app()'
+    healthCheckPath: /health
+    envVars:
+      - key: TGP_ACCESS_PASSWORD
+        generateValue: true
+      - key: TGP_KEY_ENCRYPTION_SECRET
+        generateValue: true
